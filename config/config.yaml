@@ -1,0 +1,225 @@
+project:
+  name: PriceSurge-X
+  version: "1.0.0"
+  description: "Real-time AI-powered dynamic pricing for Indian market"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  database_path: "data/pricing.db"
+  
+  # Indian Datasets Configuration
+  datasets:
+    - name: "amazon_india_products"
+      type: "competitor_pricing"
+      update_frequency: "daily"
+      priority: "high"
+      
+    - name: "flipkart_products"
+      type: "competitor_pricing"
+      update_frequency: "daily"
+      priority: "high"
+      
+    - name: "bigbasket_grocery"
+      type: "essentials_demand"
+      update_frequency: "hourly"
+      priority: "high"
+      
+    - name: "indian_retail_sales"
+      type: "demand_seasonality"
+      update_frequency: "daily"
+      priority: "critical"
+      
+    - name: "netflix_india_engagement"
+      type: "engagement_demand"
+      update_frequency: "daily"
+      priority: "medium"
+      
+    - name: "zomato_restaurant_demand"
+      type: "surge_behavior"
+      update_frequency: "hourly"
+      priority: "high"
+      
+    - name: "swiggy_orders"
+      type: "time_based_spikes"
+      update_frequency: "hourly"
+      priority: "high"
+      
+    - name: "ecommerce_clickstream"
+      type: "user_intent"
+      update_frequency: "real-time"
+      priority: "medium"
+      
+    - name: "inventory_supply_chain"
+      type: "stock_levels"
+      update_frequency: "hourly"
+      priority: "critical"
+      
+    - name: "festival_sales"
+      type: "event_driven"
+      update_frequency: "daily"
+      priority: "critical"
+      
+    - name: "regional_income_spending"
+      type: "fairness_constraint"
+      update_frequency: "monthly"
+      priority: "high"
+      
+    - name: "realtime_sales_stream"
+      type: "live_simulation"
+      update_frequency: "real-time"
+      priority: "critical"
+
+features:
+  engineering:
+    demand_features:
+      - demand_score
+      - demand_velocity
+      - demand_trend_7d
+      - demand_trend_30d
+      - hour_of_day
+      - day_of_week
+      - is_weekend
+      - is_peak_hour
+      
+    festival_features:
+      - is_festival_period
+      - days_to_festival
+      - festival_intensity
+      - festival_type
+      
+    regional_features:
+      - region_demand_index
+      - regional_income_level
+      - regional_price_sensitivity
+      - regional_affordability_score
+      
+    inventory_features:
+      - stock_level
+      - inventory_pressure
+      - days_of_supply
+      - stockout_risk
+      
+    competitor_features:
+      - competitor_price_avg
+      - competitor_price_min
+      - competitor_price_max
+      - price_position_percentile
+      
+    elasticity_features:
+      - price_elasticity
+      - cross_elasticity
+      - income_elasticity
+
+models:
+  pricing:
+    objective: "revenue_optimization"
+    algorithms:
+      - name: "xgboost"
+        params:
+          max_depth: 6
+          learning_rate: 0.1
+          n_estimators: 200
+          
+      - name: "lightgbm"
+        params:
+          num_leaves: 31
+          learning_rate: 0.05
+          n_estimators: 300
+          
+      - name: "catboost"
+        params:
+          depth: 6
+          learning_rate: 0.1
+          iterations: 200
+    
+    ensemble:
+      method: "weighted_average"
+      weights: [0.4, 0.3, 0.3]
+  
+  fairness_constraints:
+    max_price_increase: 0.15  # 15%
+    max_price_decrease: 0.20  # 20%
+    max_regional_variance: 0.25  # 25%
+    min_affordability_threshold: 0.4  # 40% of regional income
+    price_stability_hours: 24
+    
+  rollback_conditions:
+    max_conversion_drop: 0.15
+    max_revenue_drop: 0.10
+    max_customer_complaints: 50
+    monitoring_window_hours: 4
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 4
+  timeout: 30
+  
+  rate_limiting:
+    requests_per_minute: 100
+    
+  caching:
+    enabled: true
+    ttl_seconds: 60
+
+monitoring:
+  metrics:
+    - pricing_latency_ms
+    - model_prediction_time_ms
+    - price_changes_per_hour
+    - revenue_impact
+    - fairness_violations
+    - api_response_time
+    
+  alerts:
+    - name: "high_price_volatility"
+      condition: "price_changes_per_hour > 100"
+      severity: "warning"
+      
+    - name: "fairness_violation"
+      condition: "regional_variance > 0.25"
+      severity: "critical"
+      
+    - name: "model_drift"
+      condition: "prediction_accuracy < 0.85"
+      severity: "warning"
+
+mlflow:
+  tracking_uri: "http://localhost:5000"
+  experiment_name: "pricesurge-x-india"
+  model_registry: "models"
+  
+regions:
+  india:
+    - name: "Mumbai"
+      tier: 1
+      income_level: "high"
+      
+    - name: "Delhi"
+      tier: 1
+      income_level: "high"
+      
+    - name: "Bangalore"
+      tier: 1
+      income_level: "high"
+      
+    - name: "Chennai"
+      tier: 1
+      income_level: "medium-high"
+      
+    - name: "Kolkata"
+      tier: 1
+      income_level: "medium"
+      
+    - name: "Hyderabad"
+      tier: 1
+      income_level: "medium-high"
+      
+    - name: "Pune"
+      tier: 2
+      income_level: "medium-high"
+      
+    - name: "Ahmedabad"
+      tier: 2
+      income_level: "medium"
