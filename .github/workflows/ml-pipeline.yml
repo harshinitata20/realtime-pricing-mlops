@@ -1,13 +1,15 @@
 name: ML Pipeline - PriceSurge-X
 
 on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main ]
-  schedule:
-    # Run daily at 2 AM IST
-    - cron: '30 20 * * *'
+  # Temporarily disabled - enable when ready for CI/CD
+  workflow_dispatch:
+  # push:
+  #   branches: [ main, develop ]
+  # pull_request:
+  #   branches: [ main ]
+  # schedule:
+  #   # Run daily at 2 AM IST
+  #   - cron: '30 20 * * *'
 
 jobs:
   test:
